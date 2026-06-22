@@ -2,37 +2,36 @@ import { useState } from 'react'
 import { detectFakeJob } from '../api/detectFakeJob'
 import ResultReport from './ResultReport'
 
-const initialForm = {
-  title: '',
-  company: '',
-  salary: '',
-  description: '',
-}
+const sampleDescription = `Job Title: Remote Data Entry Associate
+Company: Bright Peak Services
+Compensation: $5000 per day
+
+CONGRATULATIONS!!! You have been selected for an urgent work from home role.
+No experience needed and no interview required.
+
+Just pay a small registration fee to start immediately.
+Send your bank details to hiring.manager2024@gmail.com
+WhatsApp us to apply today!`
 
 export default function JobForm() {
-  const [form, setForm] = useState(initialForm)
+  const [description, setDescription] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [result, setResult] = useState(null)
-
-  function handleChange(e) {
-    const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
-  }
 
   async function handleSubmit(e) {
     e.preventDefault()
     setError(null)
     setResult(null)
 
-    if (!form.title.trim() || !form.description.trim()) {
-      setError('Title and description are required.')
+    if (!description.trim()) {
+      setError('A job description is required.')
       return
     }
 
     setLoading(true)
     try {
-      const data = await detectFakeJob(form)
+      const data = await detectFakeJob(description)
       setResult(data)
     } catch (err) {
       setError(
@@ -44,69 +43,55 @@ export default function JobForm() {
     }
   }
 
+  function handleClear() {
+    setDescription('')
+    setError(null)
+    setResult(null)
+  }
+
   return (
     <div>
-      <p className="eyebrow">Job posting intake</p>
-      <h1>Fake job detector</h1>
-      <p className="subtitle">
-        Paste in the details of a job posting below to check it for common
-        signs of fraud.
-      </p>
-
-      <form onSubmit={handleSubmit}>
-        <div className="row-2">
-          <div className="field">
-            <label htmlFor="title">Job title</label>
-            <input
-              id="title"
-              name="title"
-              type="text"
-              placeholder="e.g. Senior Data Entry Clerk"
-              value={form.title}
-              onChange={handleChange}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="company">Company name</label>
-            <input
-              id="company"
-              name="company"
-              type="text"
-              placeholder="e.g. Acme Logistics LLC"
-              value={form.company}
-              onChange={handleChange}
-            />
-          </div>
-        </div>
-
+      <form onSubmit={handleSubmit} className="analysis-layout">
         <div className="field">
-          <label htmlFor="salary">Salary / pay offered</label>
-          <input
-            id="salary"
-            name="salary"
-            type="text"
-            placeholder="e.g. $45,000 - $50,000 per year"
-            value={form.salary}
-            onChange={handleChange}
-          />
-        </div>
-
-        <div className="field">
-          <label htmlFor="description">Job description</label>
+          <div className="field-heading">
+            <label htmlFor="description">Job description</label>
+            <button
+              type="button"
+              className="ghost-btn"
+              onClick={() => setDescription(sampleDescription)}
+            >
+              Load sample scam post
+            </button>
+          </div>
           <textarea
             id="description"
             name="description"
-            placeholder="Paste the full job description text here..."
-            value={form.description}
-            onChange={handleChange}
+            placeholder="Paste the full job description exactly as you received it..."
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
           />
+          <p className="field-note">
+            The backend currently analyzes one raw description field, so keep
+            salary, links, emails, title, and suspicious wording in the same
+            block of text.
+          </p>
         </div>
 
         {error && <div className="error-banner">{error}</div>}
 
-        <button type="submit" className="submit-btn" disabled={loading}>
-          {loading ? 'Scanning...' : 'Scan posting'}
-        </button>
+        <div className="action-row">
+          <button
+            type="button"
+            className="ghost-btn"
+            onClick={handleClear}
+            disabled={loading}
+          >
+            Clear
+          </button>
+          <button type="submit" className="submit-btn" disabled={loading}>
+            {loading ? 'Analyzing...' : 'Analyze posting'}
+          </button>
+        </div>
       </form>
 
       {result && <ResultReport result={result} />}

@@ -6,8 +6,9 @@ from dataclasses import asdict
 
 
 def analysis_job(raw_text:JobDescription):
-    extract_job = extract_all(raw_text)
-    score = score_suspicion(extract_job,raw_text)
+    description = raw_text.description
+    extract_job = extract_all(description)
+    score = score_suspicion(extract_job, description)
 
     return {
         "info" : asdict(extract_job),

@@ -7,15 +7,10 @@ from backend.services.job_service import analysis_job
 app = FastAPI()
 
 
-origins = [
-    "http://127.0.0.1:8000",  # fastapi
-    "http://localhost:5173",  # Vite
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
