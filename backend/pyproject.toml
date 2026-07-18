@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smartqueue-backend"
+version = "0.1.0"
+description = "Backend API for SmartQueue"
+requires-python = ">=3.14"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

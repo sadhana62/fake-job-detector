@@ -1,7 +1,7 @@
 from fastapi import FastAPI
-from backend.schemas.schema import JobAnalysisResoponse,JobDescription
+from backend.app.schemas.schema import JobAnalysisResoponse,JobDescription
 from fastapi.middleware.cors import CORSMiddleware
-from backend.services.job_service import analysis_job
+from backend.app.services.job_service import analysis_job
 
 
 app = FastAPI()
