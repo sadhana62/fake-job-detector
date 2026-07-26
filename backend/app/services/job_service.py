@@ -6,9 +6,6 @@ except ImportError:  # Support running `uvicorn main:app` inside backend/
     from engine.text_parser import extract_all
     from engine.rule_engine import score_suspicion
     from schemas.schema import JobDescription
-from backend.app.engine.text_parser import extract_all
-from backend.app.engine.rule_engine import score_suspicion
-from backend.app.schemas.schema import JobDescription
 from dataclasses import asdict
 
 

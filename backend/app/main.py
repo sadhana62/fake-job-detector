@@ -20,9 +20,6 @@ except ImportError:  # Support running `uvicorn main:app` inside backend/
     )
     from services.job_service import analysis_job
     from services.company_service import CompanyResearchError, research_company
-from backend.app.schemas.schema import JobAnalysisResoponse,JobDescription
-from fastapi.middleware.cors import CORSMiddleware
-from backend.app.services.job_service import analysis_job
 
 
 app = FastAPI()
