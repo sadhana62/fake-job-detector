@@ -94,27 +94,41 @@ h1 {
   margin-bottom: 6px;
 }
 
-.field textarea {
+.field textarea,
+.field input {
   width: 100%;
   background: rgba(10, 16, 20, 0.45);
   border: 1px solid var(--border);
   border-radius: 14px;
   color: var(--paper);
+  padding: 14px 16px;
+}
+
+.field textarea {
   font-family: var(--serif);
   font-size: 15px;
-  padding: 14px 16px;
   line-height: 1.5;
   resize: vertical;
   min-height: 280px;
 }
 
-.field textarea::placeholder {
+.field input {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.field textarea::placeholder,
+.field input::placeholder {
   color: #70847a;
+}
+
+.field textarea::placeholder {
   font-family: var(--mono);
   font-size: 13px;
 }
 
-.field textarea:focus {
+.field textarea:focus,
+.field input:focus {
   outline: none;
   border-color: var(--amber);
   box-shadow: 0 0 0 4px rgba(226, 168, 74, 0.12);
@@ -189,12 +203,52 @@ h1 {
   padding: 12px 14px;
 }
 
+.research-card {
+  border: 1px solid rgba(226, 168, 74, 0.16);
+  border-radius: 18px;
+  background: rgba(8, 13, 16, 0.34);
+  padding: 18px;
+}
+
+.url-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.url-submit {
+  min-width: 190px;
+}
+
+.report,
+.company-report {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
 .report {
   margin-top: 40px;
   border: 1px solid var(--border);
-  border-radius: 22px;
-  overflow: hidden;
   background: rgba(10, 16, 20, 0.35);
+}
+
+.company-report {
+  margin-top: 28px;
+  border: 1px solid rgba(111, 177, 136, 0.25);
+  background: rgba(10, 16, 20, 0.28);
+}
+
+.company-report-header {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(111, 177, 136, 0.08);
+}
+
+.company-report-header h2 {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .report-header {
@@ -402,6 +456,16 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.detail-link {
+  color: #d8e9df;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-link:hover {
+  color: #f7d8a2;
+}
+
 .skills-title {
   margin-top: 22px;
 }
@@ -438,6 +502,7 @@ h1 {
     justify-content: stretch;
   }
 
+  .url-row,
   .report-grid {
     grid-template-columns: 1fr;
   }

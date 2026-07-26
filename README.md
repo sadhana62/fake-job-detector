@@ -34,14 +34,14 @@ npm install
 
 ```bash
 cd backend
-node server.js
+pip install -r requirements.txt
+playwright install chromium
+uvicorn main:app --reload --port 8000
 ```
 
-
-This starts a fake server on `http://localhost:8000` that returns
-plausible-looking results based on some simple keyword rules. It's only
-there so you can test the UI before your real backend exists. Delete
-`mock-server.js` once your real backend is ready.
+This starts the FastAPI backend on `http://localhost:8000`. Company lookup
+first tries a normal HTML fetch, then falls back to a headless Chromium page
+load for sites that block bots or render content with JavaScript.
 
 **Option B — point it at your real backend** once you build one. By
 default the frontend calls `http://localhost:8000/api/detect`. Change

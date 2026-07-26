@@ -7,9 +7,9 @@ export default function App() {
         <p className="eyebrow">Fraud Screening Console</p>
         <h1>Fake job detector</h1>
         <p className="subtitle">
-          Paste any job description and review the backend&apos;s extracted
-          company details, matched scam signals, and overall suspicion score in
-          one pass.
+          Research a company from its website first, then compare the job post
+          against the company&apos;s real web presence, contact details, and
+          scam signals in one place.
         </p>
         <JobForm />
       </section>

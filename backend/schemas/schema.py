@@ -1,8 +1,13 @@
-from pydantic import BaseModel
-from typing import List,Optional
+from typing import List, Optional
+
+from pydantic import BaseModel, Field
 
 class JobDescription(BaseModel):
     description: str
+
+
+class CompanyLookupRequest(BaseModel):
+    url: str
 
 
 class SuspicionScoreResponse(BaseModel):
@@ -26,3 +31,17 @@ class ExtractedInfoResponse(BaseModel):
 class JobAnalysisResoponse(BaseModel):
     info : ExtractedInfoResponse
     score : SuspicionScoreResponse
+
+
+class CompanyResearchResponse(BaseModel):
+    requested_url: str
+    final_url: Optional[str] = None
+    company_name: Optional[str] = None
+    page_title: Optional[str] = None
+    meta_description: Optional[str] = None
+    about_summary: Optional[str] = None
+    careers_url: Optional[str] = None
+    linkedin_url: Optional[str] = None
+    contact_emails: List[str] = Field(default_factory=list)
+    contact_phones: List[str] = Field(default_factory=list)
+    social_links: List[str] = Field(default_factory=list)
